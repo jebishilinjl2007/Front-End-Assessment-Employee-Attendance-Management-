@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Employee Attendance Dashboard</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header class="company-header">
+            <h1>Atlassian Software Inc.</h1>
+            <p>Employee Attendance Dashboard</p>
+        </header>
+            
+        <section class="form-section">
+            <form class="emp-form" id="attendanceForm">
+                <h2 class="form-title">Enter Employee Details</h2>
+                <div>
+                    <label for="employeeId">Employee ID:</label>
+                    <input type="text" id="employeeId" required>
+                </div>
+                <div>
+                    <label for="employeeName">Employee Name:</label>
+                    <input type="text" id="employeeName" required>
+                </div>
+                <div>
+                    <label for="department">Department:</label>
+                    <select id="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="HR">Human Resources</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="workingDays">Working Days:</label>
+                    <input type="number" id="workingDays" required min="1">
+                </div>
+                <div>
+                    <label for="presentDays">Present Days:</label>
+                    <input type="number" id="presentDays" required min="0">
+                </div>
+                <div>
+                    <label for="leaveDays">Leave Days:</label>
+                    <input type="number" id="leaveDays" required min="0">
+                </div>
+                <button onclick="calculateAttendance(event)" type="submit">Submit</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2 class="table-title">Attendance Records</h2>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Attendance %</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceRecords">
+                </tbody>
+            </table>
+        </section>
+    </body>
+</html>
